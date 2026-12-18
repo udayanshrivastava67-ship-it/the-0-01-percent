@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06070d">
+<title>THE 0.01% — Think Beyond</title>
+<style>
+:root{--bg:#06070d;--panel:#0e1220;--panel2:#151b2e;--line:#243050;--text:#e6e9f2;--muted:#8b93ad;--accent:#d4a84a;--accent2:#6fd3e8;--bad:#e05a5a;--good:#6fd38a;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--text);font-family:var(--sans)}
+body{background:radial-gradient(1200px 700px at 20% -10%,#1b2445 0%,transparent 60%),radial-gradient(900px 600px at 110% 110%,#2a1733 0%,transparent 60%),var(--bg);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;transition:transform .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{background:linear-gradient(180deg,#e0b65a,#b98b35);color:#1a1205;border-color:#e0b65a;font-weight:600}
+button.ghost{background:transparent}
+input{font:inherit;color:var(--text);background:#0a0e1a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;flex:1;min-width:0}
+input:focus{outline:none;border-color:var(--accent2)}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;margin:0 0 .4em;letter-spacing:.5px}
+.screen{display:none;min-height:100vh;padding:24px;max-width:1100px;margin:0 auto;animation:fade .45s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.center{text-align:center}
+.menu{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;gap:18px;text-align:center}
+.title{font-size:clamp(34px,7vw,64px);letter-spacing:6px;margin:0}
+.title span{color:var(--accent)}
+.tag{letter-spacing:4px;color:var(--accent2);font-size:12px;text-transform:uppercase;margin-bottom:6px}
+.menu .stack{display:flex;flex-direction:column;gap:10px;width:min(320px,90vw)}
+.card{background:linear-gradient(180deg,var(--panel),#0b0f1b);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.level-card.locked{opacity:.45}
+.bar{height:8px;background:#0a0e1a;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .6s ease}
+.chambers{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.chamber{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:transform .2s,border-color .2s;position:relative}
+.chamber:hover{transform:translateY(-2px);border-color:var(--accent2)}
+.chamber.solved{border-color:var(--good)}
+.chamber.solved::after{content:'SOLVED';position:absolute;top:14px;right:14px;color:var(--good);font-size:11px;letter-spacing:2px}
+.chamber .cat{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.chamber h3{margin-top:6px;font-size:19px}
+.scene{background:linear-gradient(160deg,#101a33,#0a0c16 70%);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;position:relative;overflow:hidden}
+.scene::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);pointer-events:none}
+.hotspots{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hotspots button.found{border-color:var(--accent2);color:var(--accent2)}
+.hotspots button.secret{background:linear-gradient(180deg,#e0b65a,#b98b35);color:#1a1205}
+.notebook{background:#0b0f1b;border:1px dashed var(--line);border-radius:14px;padding:16px;margin-top:16px}
+.notebook ul{margin:8px 0 0;padding-left:18px}
+.notebook li{margin:6px 0;color:#c8cee0;line-height:1.5}
+.modal{position:fixed;inset:0;background:rgba(3,4,8,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fade .25s}
+.modal .card{width:min(580px,100%);max-height:92vh;overflow:auto}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{text-align:left;padding:14px}
+.seq{font-size:28px;letter-spacing:8px;text-align:center;padding:16px;background:#0a0e1a;border-radius:12px;border:1px solid var(--line);margin:14px 0}
+.tiles{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.tile{width:64px;height:64px;border-radius:14px;border:2px solid transparent;transition:filter .2s,transform .15s}
+.tile.lit{filter:brightness(1.8);transform:scale(1.08)}
+.lamps{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin:14px 0}
+.lamp{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#0a0e1a;background:#1e2540;border:1px solid var(--line);padding:0}
+.lamp.on{background:radial-gradient(circle,#fff6c2,#f4c542);box-shadow:0 0 16px #f4c542}
+.lamp.dim{background:radial-gradient(circle,#4a4a3a,#2a2a22);color:#7a7a66}
+.msg{min-height:22px;margin-top:12px;font-size:14px}
+.ok{color:var(--good)}
+.bad{color:var(--bad)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.toast{position:fixed;right:16px;bottom:16px;background:#1a2138;border:1px solid var(--accent);border-radius:12px;padding:12px 16px;z-index:100;animation:fade .3s;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.5);margin-top:8px}
+.toast b{color:var(--accent)}
+.stat{margin:12px 0}
+.stat .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.reveal{font-family:var(--serif);font-size:17px;line-height:1.7;white-space:pre-line}
+.hintbox{margin-top:8px;padding:12px;background:#0b1020;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.keyword{letter-spacing:6px;color:var(--accent);font-family:var(--serif)}
+.reduce *{animation:none!important;transition:none!important}
+@media (max-width:600px){.screen{padding:14px}.lamps{gap:5px}.seq{font-size:20px;letter-spacing:4px}}
+</style>
+</head>
+<body>
+<main id="app">
+
+  <section id="s-menu" class="screen">
+    <div class="menu">
+      <div class="tag">Facility 0.01 · Subject Study</div>
+      <h1 class="title">THE 0.01<span>%</span></h1>
+      <div class="muted" style="letter-spacing:4px">THINK BEYOND</div>
+      <p class="muted" style="max-width:460px;line-height:1.6">You wake in a sealed research facility with no memory of how you got here. Solve what it asks. Notice what it does not.</p>
+      <div class="stack">
+        <button class="primary" id="btn-continue" onclick="openLevel(P.cur||1)">Continue</button>
+        <button onclick="newGame()">New Game</button>
+        <button onclick="go('levels')">Levels</button>
+        <button onclick="go('help')">How to Play</button>
+        <button onclick="go('profile')">Intelligence Profile</button>
+        <button onclick="go('ach')">Achievements</button>
+        <button onclick="openSettings()">Settings</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-levels" class="screen">
+    <div class="topbar"><button class="ghost" onclick="go('menu')">← Menu</button><h2>Levels</h2><span class="small muted" id="total-score"></span></div>
+    <div class="grid" id="level-grid"></div>
+    <div class="card" style="margin-top:18px"><h3>Locations</h3><div class="grid" id="loc-grid"></div></div>
+  </section>
+
+  <section id="s-level" class="screen">
+    <div class="topbar">
+      <button class="ghost" onclick="go('levels')">← Levels</button>
+      <div class="small muted" id="lvl-diff"></div>
+      <button onclick="openPause()">Pause</button>
+    </div>
+    <div class="scene">
+      <div class="tag" id="lvl-tag"></div>
+      <h2 id="lvl-name" style="font-size:clamp(24px,5vw,36px)"></h2>
+      <p id="lvl-desc" class="muted" style="line-height:1.6"></p>
+      <div class="small muted" id="lvl-progress"></div>
+      <div class="hotspots" id="hotspots"></div>
+    </div>
+    <div class="chambers" id="chambers"></div>
+    <div class="notebook">
+      <h3>Notebook</h3>
+      <ul id="clues"></ul>
+      <div class="small muted" id="kw" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="s-profile" class="screen">
+    <div class="topbar"><button class="ghost" onclick="go('menu')">← Menu</button><h2>Intelligence Profile</h2><span></span></div>
+    <div class="card" id="profile-card"></div>
+  </section>
+
+  <section id="s-ach" class="screen">
+    <div class="topbar"><button class="ghost" onclick="go('menu')">← Menu</button><h2>Achievements</h2><span></span></div>
+    <div class="grid" id="ach-grid"></div>
+  </section>
+
+  <section id="s-final" class="screen">
+    <div class="topbar"><button class="ghost" onclick="go('levels')">← Levels</button><h2>Sub-basement Vault</h2><span></span></div>
+    <div class="card center" id="final-card"></div>
+  </section>
+
+  <section id="s-help" class="screen">
+    <div class="topbar"><button class="ghost" onclick="go('menu')">← Menu</button><h2>How to Play</h2><span></span></div>
+    <div class="card reveal" style="font-size:16px;line-height:1.7">
+      <h3>The goal</h3>
+      <p>You are a subject in a sealed facility. Explore, solve 25 chambers across five levels, make a few decisions, then open the vault. Your choices decide which ending you reach.</p>
+      <h3>Inside a level</h3>
+      <p><b>Scene and clues.</b> Click the clue buttons to read them. Each clue is written into your Notebook. Clues are story, not answers, but they can help you think.<br><b>Hidden panel.</b> After you find all four clues, a gold "Hidden panel" button appears. Open it to get a keyword.<br><b>Chambers.</b> Each chamber is a puzzle. Tap one to open it. You can do the chambers in any order.<br><b>Finishing a level.</b> Solve all five chambers. Some levels then ask you to make a decision.</p>
+      <h3>Puzzle types</h3>
+      <p><b>Choose an answer:</b> tap the option you think is correct.<br><b>Type an answer:</b> type it and press Enter or Submit. Spelling and spaces do not matter.<br><b>Tap in order:</b> tap the items in the order the story gives. A wrong tap resets the sequence.<br><b>Color memory:</b> tiles flash one at a time. Then tap the colors in the same order.<br><b>Memorize the code:</b> a code appears for a few seconds. Remember it, then type it.<br><b>Lights out:</b> tapping a lamp also toggles its neighbors. Turn every lamp off.</p>
+      <h3>Hints and scoring</h3>
+      <p>Each chamber has three hints. Each hint lowers that chamber's score. Wrong answers and slow solving also cost points. Creative answers can earn a bonus. Hints you never use count toward a secret achievement.</p>
+      <h3>The levels</h3>
+      <p><b>1 · Observation Deck (Easy):</b> patterns, details, a short memory task.<br><b>2 · The Archive (Medium):</b> detective clues, ciphers, timelines, a safe code.<br><b>3 · Power Core (Hard):</b> routes, limited supplies, and consequences.<br><b>4 · Mirror Gallery (Very Hard):</b> riddles and sideways thinking.<br><b>5 · Sub-basement (Impossible):</b> memory, sequences, probability, logic puzzles and a strategy game.</p>
+      <h3>After the levels</h3>
+      <p>Your decisions and your hint use decide which of the five endings you reach. Your Mind Profile at the end is a rating for this game only. It is not an IQ test.</p>
+      <h3>Controls</h3>
+      <p>Press Esc to pause or close a window. On a phone, just tap. Sound and motion can be changed in Settings.</p>
+    </div>
+  </section>
+
+  <section id="s-ending" class="screen">
+    <div class="card" id="ending-card" style="max-width:700px;margin:40px auto"></div>
+  </section>
+
+</main>
+
+<div id="modal" class="modal hidden"><div class="card" id="modal-card"></div></div>
+<div id="toasts"></div>
+
+<script>
+/* ============ Utilities ============ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+function lampRow(states) {
+  return '<div class="lamps">' + states.map((s, i) =>
+    '<div class="lamp ' + (s === 'on' ? 'on' : s === 'dim' ? 'dim' : '') + '">' + (i + 1) + '</div>').join('') + '</div>';
+}
+const CATS = ['observation', 'memory', 'logic', 'creativity', 'strategy'];
+const CAT_NAME = {observation:'Observation', memory:'Memory', logic:'Logic', creativity:'Creativity', strategy:'Strategy'};
+
+/* ============ Sound (synthesized, no audio files) ============ */
+const Sound = (() => {
+  let ctx = null, master = null, drone = null;
+  function init() {
+    if (ctx) return;
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0.7; master.connect(ctx.destination);
+      startDrone();
+    } catch (e) { ctx = null; }
+  }
+  function tone(f, d, type, v, delay) {
+    if (!ctx || !M.settings.sfx) return;
+    const t = ctx.currentTime + (delay || 0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v || 0.12, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + d + 0.05);
+  }
+  function startDrone() {
+    if (!ctx || drone || !M.settings.music) return;
+    const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+    const lfo = ctx.createOscillator(), lg = ctx.createGain();
+    o2.type = 'triangle'; o2.frequency.value = 82.4; o1.frequency.value = 55;
+    g.gain.value = 0.05; lfo.frequency.value = 0.08; lg.gain.value = 0.03;
+    lfo.connect(lg); lg.connect(g.gain);
+    o1.connect(g); o2.connect(g); g.connect(master);
+    o1.start(); o2.start(); lfo.start();
+    drone = {o1, o2, lfo};
+  }
+  function stopDrone() {
+    if (!drone) return;
+    try { drone.o1.stop(); drone.o2.stop(); drone.lfo.stop(); } catch (e) {}
+    drone = null;
+  }
+  return {
+    init, startDrone, stopDrone,
+    click() { tone(660, 0.08, 'triangle', 0.1); },
+    ok() { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.3, 'sine', 0.12, i * 0.09)); },
+    bad() { tone(150, 0.3, 'sawtooth', 0.07); },
+    reveal() { tone(330, 0.7, 'sine', 0.1); tone(495, 0.9, 'sine', 0.08, 0.25); }
+  };
+})();
+
+/* ============ Persistence ============ */
+const KEY_P = 'zero01_progress_v1', KEY_M = 'zero01_meta_v1';
+function freshProgress() {
+  return {started:false, cur:1, solved:{}, wrong:{}, hintsUsed:{}, hintsTotal:0,
+          hotspots:{}, secrets:{}, flags:{}, decisions:{}, levelDone:{}, seen:{},
+          final:false, ending:null};
+}
+function freshMeta() {
+  return {ach:{}, endings:{}, settings:{music:true, sfx:true, reduce:false, large:false}};
+}
+function loadJSON(k, def) {
+  try { const r = localStorage.getItem(k); if (r) return Object.assign(def, JSON.parse(r)); } catch (e) {}
+  return def;
+}
+let P = loadJSON(KEY_P, freshProgress());
+let M = loadJSON(KEY_M, freshMeta());
+function saveP() { try { localStorage.setItem(KEY_P, JSON.stringify(P)); } catch (e) {} }
+function saveM() { try { localStorage.setItem(KEY_M, JSON.stringify(M)); } catch (e) {} }
+
+/* ============ Level data ============ */
+const LEVELS = [
+{
+  n:1, diff:'Easy', name:'Observation Deck', tag:'Level 1 · The Lab Above',
+  intro:'You wake on a steel floor above a sealed laboratory. Every wall is covered in charts, lamps and tiles. Someone wants to see how carefully you look before they tell you anything.',
+  desc:'Charts, lamps and tiles cover every wall. Someone has been watching how carefully you look.',
+  outro:'Lights flicker on in the deck and a heavy door unlatches somewhere below. The archive is next.',
+  hot:[
+    {id:'h1', title:'Wall chart', text:'Three shapes repeat along the wall in a fixed order. Someone scratched a second chart into the margin and half erased it.'},
+    {id:'h2', title:'Desk log', text:'A log entry reads: "Subject woke at 06:14. Did not speak. Looked at the ceiling first, then the floor."'},
+    {id:'h3', title:'Pinned photograph', text:'A corridor photograph with nine ceiling lamps. Some are bright, some dull. Someone circled the bright ones.'},
+    {id:'h4', title:'Keyring', text:'Four brass keys hang on a ring, each tagged with a number. The tags look like they belong to one set.'}
+  ],
+  secret:{kw:'PATTERN', text:'Taped under the desk drawer is a card: "Everything here is a pattern. Even you." The word PATTERN is pressed into one corner.'},
+  puzzles:[
+    {id:'P1-1', cat:'observation', title:'The Repeating Chart', type:'choice',
+     body:'The chart on the wall repeats a sequence of shapes. Which shape comes next?',
+     visual:'<div class="seq">▲ ■ ● ▲ ■ <span style="color:var(--accent)">?</span></div>',
+     data:{options:['●','▲','■','◆'], answer:0},
+     hints:['Look for the smallest group of shapes that repeats.','The repeating group has three shapes: triangle, square, circle.','After the square, the circle always comes next.']},
+    {id:'P1-2', cat:'memory', title:'Remember the Lights', type:'seqmem',
+     body:'Five colored tiles will flash one at a time. Memorize their order, then tap the colors back in the same order.',
+     data:{seq:['R','B','G','Y','B'], ms:900, colors:{R:'#e25555', B:'#4f8cff', G:'#4fd17a', Y:'#f5d04f'}, labels:{R:'Red', B:'Blue', G:'Green', Y:'Yellow'}},
+     hints:['Say each color quietly to yourself as it flashes.','The last tile matches a color you saw earlier in the sequence.','Red, blue, green, yellow, blue.']},
+    {id:'P1-3', cat:'observation', title:'The Odd Key', type:'choice',
+     body:'Four keys hang on a board. Three of them share a rule. Which key does not belong?',
+     data:{options:['KEY-7','KEY-14','KEY-21','KEY-30'], answer:3},
+     hints:['Check whether the numbers share a common divisor.','Try dividing each number by 7.','Three keys divide evenly by 7. Only one does not.']},
+    {id:'P1-4', cat:'logic', title:'The Keycards', type:'choice',
+     body:"Anna, Ben and Cara each hold one keycard: red, blue or green. The guard's notes say:<br>1. Anna does not hold red.<br>2. Ben does not hold blue.<br>3. Ben does not hold red.<br>4. Cara does not hold green.<br>Who holds the red keycard?",
+     data:{options:['Anna','Ben','Cara','No one'], answer:2},
+     hints:['Start with Ben. Which colors are still possible for him?','Clues 2 and 3 together leave Ben only one color.','Ben holds green, so Anna cannot hold red. That leaves red for Cara.']},
+    {id:'P1-5', cat:'observation', title:'Lamps in the Corridor', type:'text',
+     body:'Nine corridor lamps are numbered 1 to 9. Dim lamps are off. How many lamps are lit?',
+     visual:lampRow(['on','dim','dim','dim','on','dim','on','dim','dim']),
+     data:{answers:['3','three']},
+     hints:['Ignore the dim lamps completely.','Look only at the bright lamps and read their numbers.','Three bright lamps: numbers 1, 5 and 7.']}
+  ]
+},
+{
+  n:2, diff:'Medium', name:'The Archive', tag:'Level 2 · Records',
+  intro:'The Archive holds the facility records. Someone has been removing files. You have to work out who, and what they were hiding.',
+  desc:'Shelves of records. Someone has been removing files, and the gaps have been carefully arranged.',
+  outro:'The archive drawers slide shut, one by one. A door on the far wall opens onto the Power Core.',
+  hot:[
+    {id:'h1', title:'Access terminal', text:"The last login before the theft used a server-room badge. Only two badges open that room: Okonkwo's and Mara's."},
+    {id:'h2', title:'Shredder bin', text:'Strips of paper with letters written in pencil. Every letter has been moved along the alphabet by the same amount.'},
+    {id:'h3', title:'Bulletin board', text:'A notice reads: "Mara on leave, Lisbon, 2nd to 9th." Nothing else.'},
+    {id:'h4', title:'Visitor sign-in', text:'Idris signed in at the gate at 22:00 and left at 22:45. His name never appears past the lobby.'}
+  ],
+  secret:{kw:'RECORD', text:'Behind the shelves, a file labelled SUBJECT ZERO has one page: "Every memory you keep is a record. Every record can be rewritten." RECORD is stamped in the margin.'},
+  puzzles:[
+    {id:'P2-1', cat:'logic', title:'The Missing Sample', type:'choice',
+     body:'A sample vanished between 2 and 3 a.m. Five facts are known:<br>1. The sample was taken from the server room.<br>2. Only Okonkwo and Mara have server-room badges.<br>3. Mara\'s badge logged her in Lisbon that night.<br>4. Idris was outside at the gate.<br>5. Okonkwo\'s badge shows him inside the building that night.<br>Who took the sample?',
+     data:{options:['Mara','Okonkwo','Idris','Dr. Vell'], answer:1},
+     hints:['Who could physically enter the server room at all?','Mara was in Lisbon, so she could not have been in the server room.','That leaves the one badge holder who was inside the building.']},
+    {id:'P2-2', cat:'logic', title:'The Shifted Note', type:'text',
+     body:'A scrap from the shredder reads: <b>FRQWLQXH</b>. Every letter has been moved the same number of places forward in the alphabet. Decode the message.',
+     data:{answers:['continue']},
+     hints:['Try moving each letter back one place, then two, then three.','The shift is the same for every letter.','Moving each letter back three places gives an ordinary English word meaning "keep going".']},
+    {id:'P2-3', cat:'logic', title:'The Timeline', type:'order',
+     body:'Four events from the night of the theft are scrambled. Tap them in the order they happened.<br><br>Clues: The alarm sounded after the lights failed. The sample was taken after the alarm but before the door sealed. The door sealed last.',
+     data:{show:['door','sample','lights','alarm'], labels:{lights:'Lights failed', alarm:'Alarm sounded', sample:'Sample taken', door:'Door sealed'}, answer:['lights','alarm','sample','door']},
+     hints:['The door sealed last, so it goes at the end.','The lights failed before the alarm, so they come first.','Lights, alarm, sample, door.']},
+    {id:'P2-4', cat:'logic', title:'The Safe', type:'text',
+     body:'The safe opens with a four-digit code. The code reads the same forwards and backwards, starts with 4, and its digits add up to 20. Enter the code.',
+     data:{answers:['4664']},
+     hints:['A four-digit palindrome has the shape ABBA.','The first digit is 4, so the last digit is also 4.','The two middle digits must add to 12, so each is 6.']},
+    {id:'P2-5', cat:'observation', title:'The Riddle Behind the Shelf', type:'text',
+     body:'A note tucked behind the archive shelf asks:<br><i>"The more you take, the more you leave behind. What am I?"</i><br>Answer in one word.',
+     data:{answers:['footsteps','footstep','footprints','footprint']},
+     hints:['Think about what you leave behind as you walk.','It is left on the ground with every step.','The answer is plural and follows the shape of your feet.']}
+  ]
+},
+{
+  n:3, diff:'Hard', name:'Power Core', tag:'Level 3 · Strategy',
+  intro:'The Power Core runs on fragile circuits and a limited oxygen reserve. Every choice spends something you cannot get back.',
+  desc:'Fragile circuits and a dwindling air supply. Every decision here spends something you cannot get back.',
+  outro:'The core hums to life. Ahead, the gallery doors are sealed behind a wall of mirrored glass.',
+  hot:[
+    {id:'h1', title:'Oxygen gauge', text:'The reserve tank reads 10 units. Every corridor you enter costs air.'},
+    {id:'h2', title:'Supply locker', text:'Inside: keycard, battery, radio, flare and water. The locker cannot hold everything you need.'},
+    {id:'h3', title:'Generator plaque', text:'Four generators are listed: one adds 4 units of power, one adds 3, one adds 5, and one drains 2. The elevator needs 10.'},
+    {id:'h4', title:'Wall calendar', text:'Days 1 through 6 are circled. Someone wrote in the margin: "Skip one day if you must."'}
+  ],
+  extras:{obey:{id:'x1', title:"Dr. Vell's locker", text:'Emptied except for a folded map. Its only route is marked, and it runs through the shortest corridor.'}},
+  secret:{kw:'IMPACT', text:'A cracked panel reveals a note: "Every action has an impact you will not see until later." IMPACT is circled three times.'},
+  puzzles:[
+    {id:'P3-1', cat:'strategy', title:'The Shortest Route', type:'choice',
+     body:'Three corridors lead from the start to the exit. Route A costs 2 oxygen to reach the junction, then 4 more to exit. Route B costs 1 to reach the junction, then 6 more to exit. Route C costs 3 to reach the junction, then 2 more to exit. What is the least oxygen needed to reach the exit?',
+     data:{options:['4','5','6','7'], answer:1},
+     hints:['Add the costs for each route.','Route A totals 6 and route B totals 7.','Route C is the cheapest at 5.']},
+    {id:'P3-2', cat:'strategy', title:'What Stays Behind', type:'choice',
+     body:'Your carry limit is 6 kg. You must bring four items: a keycard (1 kg) to open the door, a radio (1 kg) to reach the vault team, a battery (2 kg) for the elevator, and a flare (2 kg) for the dark tunnel. Water (2 kg) is also in the locker. Which item must you leave behind?',
+     data:{options:['Radio','Water','Keycard','Battery'], answer:1},
+     hints:['Add the weights of the four items you must bring.','Those four items weigh exactly 6 kg, your limit.','Anything not on the required list must stay in the locker.']},
+    {id:'P3-3', cat:'logic', title:'The Door Switches', type:'choice',
+     body:'The door opens when <b>(switch A is up AND switch B is down)</b> OR <b>switch C is up</b>. Switch C is down. Which setting opens the door?',
+     data:{options:['A up, B up','A up, B down','A down, B up','A down, B down'], answer:1},
+     hints:['With C down, only the first part of the rule can open the door.','The first part needs A up and B down.','Check the other three settings. None of them has A up and B down.']},
+    {id:'P3-4', cat:'strategy', title:'Power Threshold', type:'text',
+     body:'Four generators provide +4, +3, +5 and -2 power. The elevator needs at least 10 power. What is the fewest generators you must connect to reach 10?',
+     data:{answers:['3','three']},
+     hints:['Find the two strongest generators and add their output.','Two generators give at most 9, which is not enough.','Three generators are needed: the +5, +4 and +3 units.']},
+    {id:'P3-5', cat:'strategy', title:'The Ration Count', type:'text',
+     body:'You have 12 ration packs. On day 1 you eat 1 pack, on day 2 you eat 2, on day 3 you eat 3, and so on. You may skip eating on exactly one day. What is the most days you can survive?',
+     data:{answers:['5','five']},
+     hints:['Add the packs day by day without skipping. When do you run out?','Without skipping, you survive only 4 days.','Skipping day 3 means the packs last 5 days. Check it.']}
+  ]
+},
+{
+  n:4, diff:'Very Hard', name:'Mirror Gallery', tag:'Level 4 · Lateral',
+  intro:'The Mirror Gallery bends everything: light, sound and sense. The rules here are not quite what they seem.',
+  desc:'Light bends here and sound seems to fall away. Some rules only work when you look at them backwards.',
+  outro:'The vault door is open. Its keypad is labelled with a single word, and the mirrors on the wall are waiting.',
+  hot:[
+    {id:'h1', title:'Engraved plaque', text:'Words are cut into the brass above the door. Someone has rubbed the first line smooth.'},
+    {id:'h2', title:'Laser grid', text:'A red beam crosses the vault doorway. Something placed in its path should bend it.'},
+    {id:'h3', title:'Reflection', text:'Your reflection in the glass lags behind you by a fraction of a second.'},
+    {id:'h4', title:'Shuttered window', text:'Light falls through the shutters in clean stripes. The writing on the sill is reversed.'}
+  ],
+  extras:{mercy:{id:'x2', title:"Intern's scratch", text:'Scratched into the rail in a shaky hand: "READ THE GLASS BACKWARDS." It looks like a clue meant for someone else.'}},
+  secret:{kw:'MIRROR', text:'Behind the gallery glass, an engraving: "Turn the world around and look again." MIRROR is cut deepest of all.'},
+  puzzles:[
+    {id:'P4-1', cat:'creativity', title:'The Silent Plaque', type:'text',
+     body:'The plaque over the gallery door reads:<br><i>"Speak my name and I vanish."</i><br>What am I?',
+     data:{answers:['silence','the silence']},
+     hints:['Think about what happens the moment someone speaks.','It is the absence of sound.','Its name is the opposite of noise.']},
+    {id:'P4-2', cat:'creativity', title:'Redirect the Beam', type:'text',
+     body:'A red laser grid guards the vault door. Name an object you could place in the beam to bend it back. The obvious answer works. A cleverer answer earns a creative bonus.',
+     data:{answers:['mirror','a mirror']},
+     creative:['glass','your watch','watch','reflective surface','a reflective surface'],
+     hints:['The object must reflect light, not block it.','Think of what turns a beam of light back on itself.','Most people think of a mirror. Anything that reflects will do.']},
+    {id:'P4-3', cat:'strategy', title:'Lights Out', type:'lights',
+     body:'Four lamps glow. Tapping a lamp toggles it and the lamps directly beside it. Turn every lamp off.',
+     data:{start:[1,0,0,1], target:[0,0,0,0]},
+     hints:['Start with the two lit lamps and work inward.','Tapping the second lamp also changes the first and third.','Tap the second and third lamps, then stop.']},
+    {id:'P4-4', cat:'creativity', title:'Reversed Message', type:'text',
+     body:'A note is scratched into the glass beside the gallery door. It reads: <b>ETIUQ</b>. It is written backwards. Read it the way it appears in a mirror.',
+     data:{answers:['quiet']},
+     hints:['Read the letters from right to left.','The word is the opposite of loud.','Written the right way round, ETIUQ means silence.']},
+    {id:'P4-5', cat:'observation', title:'The Folded Map', type:'choice',
+     body:'A square sheet is folded in half, then folded in half again, into a small square. A single notch is cut through the folded corner. How many notches appear when the sheet is unfolded?',
+     data:{options:['1','2','4','8'], answer:2},
+     hints:['Each fold doubles the number of layers.','Two folds make four layers.','Each layer receives one notch, so there are four.']}
+  ]
+},
+{
+  n:5, diff:'Impossible', name:'Sub-basement', tag:'Level 5 · Beyond Reason',
+  intro:'The Sub-basement is silent. Something here tests your memory, your logic and your nerve as much as your reasoning.',
+  desc:'The air is cold and very still. Something down here is testing your mind as much as your logic.',
+  outro:'Silence settles over the basement. A panel in the ceiling opens onto a single steel door: the vault.',
+  hot:[
+    {id:'h1', title:'Sealed crate', text:'Inside, a half-melted note: "The code is not written here. Carry it instead."'},
+    {id:'h2', title:'Scratch marks', text:'Someone counted something on the floor. The marks stop at the fifth group.'},
+    {id:'h3', title:'Monitor', text:'The screen repeats: "Stay with your first choice." Then it goes dark.'},
+    {id:'h4', title:'Pinboard', text:'Three statements are pinned in a row, signed A, B and C. Each one talks about the others.'}
+  ],
+  secret:{kw:'EXIT', text:'The floor panel lifts to show a sign: "EXIT is only a word until you believe it." EXIT is etched into the frame.'},
+  puzzles:[
+    {id:'P5-1', cat:'memory', title:'The Seven-Digit Code', type:'textmem',
+     body:'A code flashes for a few seconds. Memorize it. It will not appear again. Enter it from memory.',
+     data:{display:'3 7 1 9 4 2 8', ms:5000, answers:['3719428']},
+     hints:['Split the digits into groups: 371, 942, then 8.','The first digit is 3 and the last is 8.','3, 7, 1, 9, 4, 2, 8. Enter them without spaces.']},
+    {id:'P5-2', cat:'logic', title:'Next in the Scratch Marks', type:'text',
+     body:'Someone scratched a sequence into the floor: <b>1, 4, 11, 26, 57, ?</b>. What number comes next?',
+     data:{answers:['120']},
+     hints:['Look at the gaps between consecutive numbers.','The gaps are 3, 7, 15 and 31.','Each gap is one less than a power of two. The next gap is 63. Add it to 57.']},
+    {id:'P5-3', cat:'logic', title:'The Two Doors', type:'choice',
+     body:'Three sealed doors hide one prize. You choose door 1. The host, who knows where the prize is, opens door 3 to show it is empty, then offers you the chance to switch to door 2. What is your chance of winning if you switch?',
+     data:{options:['1/3','1/2','2/3','1'], answer:2},
+     hints:['Your first choice was right only one time in three.',"The host's reveal does not change the fact that your first choice was probably wrong.",'Switching wins whenever your first choice was wrong: two times out of three.']},
+    {id:'P5-4', cat:'logic', title:'Who Tells the Truth?', type:'choice',
+     body:'Each of three people is either a truth-teller, who always tells the truth, or a liar, who always lies.<br>A says: "B is a liar."<br>B says: "C is a liar."<br>C says: "A and B are both liars."<br>Who tells the truth?',
+     data:{options:['A','B','C','All three'], answer:1},
+     hints:['Assume A tells the truth and see whether that causes a contradiction.','If A is honest, then B lies, so C is honest. But C\'s claim would make A a liar, a contradiction.','So A lies. That makes B honest and C a liar.']},
+    {id:'P5-5', cat:'strategy', title:'The Last Lock', type:'choice',
+     body:'Three piles hold 3, 4 and 5 stones. Players alternate. On a turn you remove any number of stones, at least one, from a single pile. Whoever takes the last stone wins. You move first. Which move guarantees you can win?',
+     data:{options:['Take 2 from the pile of 3','Take 1 from the pile of 4','Take 3 from the pile of 5','Take 1 from the pile of 5'], answer:0},
+     hints:['Write each pile size in binary and combine them with XOR: 3 XOR 4 XOR 5.','3 XOR 4 XOR 5 is 2, not zero, so a winning move exists.','Reducing the pile of 3 to 1 makes the total zero: 1 XOR 4 XOR 5 = 0.']}
+  ]
+}
+];
+
+const FINAL_PUZZLE = {
+  id:'FINAL', final:true, cat:'strategy', level:5, title:'The Vault Door', type:'text',
+  body:'Each hidden panel gave you one keyword. Write the first letter of each keyword in level order, from the Observation Deck to the Sub-basement. Enter the word those letters spell.',
+  data:{answers:['prime']},
+  hints:['Each keyword is listed in your notebook under its level.','The letters are in level order: PATTERN, RECORD, IMPACT, MIRROR, EXIT.','P, R, I, M, E.']
+};
+
+const FINAL_REVEAL = 'PRIME.\n\nThe first letters of five secret words. But the word was never the point.\n\nThe 0.01% are not the people who solve these chambers. They are the people who notice the chambers were written for them. Dr. Vell designed the rooms. Okonkwo planted the clues. The intern, the radio, the log and the file were all part of one question: how does a mind think when it believes no one is watching?\n\nYou are PRIME: the first subject in that study. Every hint you took and every choice you made was recorded. You were never locked in. You were being observed.';
+
+const DECISIONS = {
+  2: {title:"Dr. Vell's Offer", text:'Dr. Vell appears at the end of the corridor holding a clipboard. "Sign the subject log and you will be released in the morning." Okonkwo\'s whisper follows you from the shadows: "The log is the lie."',
+      choices:[
+        {label:"Sign Dr. Vell's log", flag:'obey', result:'Dr. Vell smiles. Somewhere a door unlatches.'},
+        {label:'Trust Okonkwo and read the file', flag:'truth', result:'The file is far longer than the log. You start reading.'}]},
+  3: {title:'The Last Survivor', text:'A trapped intern pounds on the grate. The lift can carry one person to the vault, and the radio signal is fading. "Please," the intern says.',
+      choices:[
+        {label:'Save the intern', flag:'mercy', result:'You drag them onto the lift. A scratch on the rail is the only thing left behind.'},
+        {label:'Take the radio to the vault team', flag:'ambition', result:'The radio crackles. A voice on the other end says your designation.'}]},
+  4: {title:'The Archive Key', text:'The gallery terminal holds the full record of the study: every subject, every answer, every hint. You can publish it to the world or lock it away.',
+      choices:[
+        {label:'Publish the record', flag:'expose', result:'The upload bar fills. Somewhere, a screen wakes up.'},
+        {label:'Keep it sealed', flag:'keep', result:'You lock the terminal and pocket the key.'}]}
+};
+
+const ENDINGS = {
+  zero:{code:'SECRET · 0.01%', title:'The Unprompted', text:'You solved every chamber without asking for a single hint. The facility logs describe you with one word: "unprompted." Dr. Vell\'s last note reads: "We were never testing whether you could think. We were testing whether you would think without us." The door opens. For the first time you are not sure what lies beyond it, and you do not need help to find out.'},
+  witness:{code:'WITNESS', title:'The Witness', text:'You published the full record. Every subject\'s answers, including your own, are now visible outside the facility. Dr. Vell\'s name is at the top of the page. Okonkwo\'s is beneath it. Yours is the one nobody expected.'},
+  controlled:{code:'CONTROLLED', title:'The Controlled', text:'You signed Dr. Vell\'s log without reading it. The release was real, but your name is the first line of the next study.'},
+  survivor:{code:'SURVIVOR', title:'The Survivor', text:'You carried the intern out. The radio failed, the vault stayed sealed, and you walked into daylight with someone who would never have made it alone.'},
+  architect:{code:'ARCHITECT', title:'The Architect', text:'You chose the radio, the file and the truth you could use. Everything you solved was yours. Someone else still holds the keys.'}
+};
+
+const THINKS = [
+  'This level shows how well you notice patterns, details and small changes.',
+  'This level shows how you reason from clues and weigh the evidence.',
+  'This level shows how you plan under limits and think about consequences.',
+  'This level shows how you think sideways when the obvious answer fails.',
+  'This level shows how you hold memory, logic and strategy together under pressure.'
+];
+const MAX_REFERENCE_SCORE = 9000;
+
+const LOCS = [
+  {name:'Entrance Hall', ok:()=>true, desc:'Where you woke. One door, one light, no memory of arriving.'},
+  {name:'Observation Deck', ok:()=>!!P.levelDone[1], desc:'Charts, lamps and a log that describes you.'},
+  {name:'The Archive', ok:()=>!!P.levelDone[2], desc:'Shelves of records. Someone has been removing the truth.'},
+  {name:'Power Core', ok:()=>!!P.levelDone[3], desc:'Generators humming against a countdown of air.'},
+  {name:'Mirror Gallery', ok:()=>!!P.levelDone[4], desc:'Light bends. Words run backwards.'},
+  {name:'Sub-basement', ok:()=>!!P.levelDone[5], desc:'Silent. Waiting.'},
+  {name:'The Vault', ok:()=>!!P.final, desc:'A door built to hold a single word.'},
+  {name:'Subject Zero Archive', ok:()=>LEVELS.every(L=>P.secrets[L.n]), desc:'The file behind every file. Opens when all five hidden panels are found.'}
+];
+
+const ACH = [
+  {id:'first', name:'First Light', desc:'Solve your first chamber.'},
+  {id:'observer', name:'Keen Eye', desc:'Complete the Observation Deck.'},
+  {id:'detective', name:'Case Closed', desc:'Complete the Archive.'},
+  {id:'quartermaster', name:'Quartermaster', desc:'Complete the Power Core.'},
+  {id:'lateral', name:'Outside the Box', desc:'Complete the Mirror Gallery.'},
+  {id:'beyond', name:'Beyond Reason', desc:'Complete the Sub-basement.'},
+  {id:'sharp', name:'Sharp Mind', desc:'Solve five chambers with no hints and no wrong answers.'},
+  {id:'quick', name:'Quick Thinker', desc:'Solve a chamber in under 20 seconds.'},
+  {id:'creative', name:'Unexpected Answer', desc:'Find a creative solution.'},
+  {id:'panels', name:'Hidden Layers', desc:'Open all five hidden panels.'},
+  {id:'vault', name:'Final Word', desc:'Open the Sub-basement Vault.'},
+  {id:'endings', name:'Second Thoughts', desc:'Reach two different endings.'},
+  {id:'secret', name:'Unbroken Mind', desc:'Secret: finish the entire game without a single hint.', secret:true}
+];
+
+/* index every puzzle by id */
+const ALL = {};
+LEVELS.forEach(L => L.puzzles.forEach(p => { p.level = L.n; ALL[p.id] = p; }));
+ALL.FINAL = FINAL_PUZZLE;
+
+/* ============ Navigation & modal ============ */
+let cur = 1, ACTIVE = null, MK = '';
+function show(id) {
+  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+  window.scrollTo(0, 0);
+}
+function go(where) {
+  if (where === 'menu') { renderMenu(); show('s-menu'); }
+  else if (where === 'levels') { renderLevels(); show('s-levels'); }
+  else if (where === 'profile') { renderProfile(); show('s-profile'); }
+  else if (where === 'ach') { renderAch(); show('s-ach'); }
+  else if (where === 'final') { renderFinal(); show('s-final'); }
+  else if (where === 'help') { show('s-help'); }
+}
+function openModal(html, kind) {
+  MK = kind || 'info';
+  $('#modal-card').innerHTML = html;
+  $('#modal').classList.remove('hidden');
+}
+function closeModal() {
+  $('#modal').classList.add('hidden');
+  $('#modal-card').innerHTML = '';
+  ACTIVE = null; MK = '';
+}
+function toast(html) {
+  const d = document.createElement('div');
+  d.className = 'toast'; d.innerHTML = html;
+  $('#toasts').appendChild(d);
+  setTimeout(() => d.remove(), 4200);
+}
+
+/* ============ Progress helpers ============ */
+function solvedCount(n) { return Object.values(P.solved).filter(s => s.level === n).length; }
+function totalScore() { return Object.values(P.solved).reduce((a, s) => a + s.score, 0); }
+function totalWrong() { return Object.values(P.wrong).reduce((a, b) => a + b, 0); }
+function isUnlocked(n) { return n === 1 || !!P.levelDone[n - 1]; }
+function hotspotList(n) {
+  const L = LEVELS[n - 1];
+  const list = L.hot.slice();
+  if (L.extras) Object.keys(L.extras).forEach(flag => { if (P.flags[flag]) list.push(L.extras[flag]); });
+  return list;
+}
+function allBaseFound(n) {
+  const seen = P.hotspots[n] || [];
+  return LEVELS[n - 1].hot.every(h => seen.includes(h.id));
+}
+function puzzleScore(p, hints, wrong, secs, creative) {
+  const base = 100 * p.level;
+  const hm = [1, 0.9, 0.75, 0.6][Math.min(3, hints)];
+  const timeB = Math.max(0, 60 - Math.floor(secs / 10) * 5);
+  const wrongPen = Math.min(40, wrong * 5);
+  return Math.max(10, Math.round(base * hm + timeB - wrongPen + (creative ? 75 : 0)));
+}
+
+/* ============ Menu & lists ============ */
+function newGame() {
+  if (P.started && !P.final && !confirm('Start a new game? Current progress will be erased. Achievements are kept.')) return;
+  P = freshProgress(); P.started = true; P.cur = 1; saveP();
+  openLevel(1);
+}
+function renderMenu() {
+  $('#btn-continue').disabled = !P.started;
+}
+function renderLevels() {
+  $('#total-score').textContent = 'Score ' + totalScore();
+  const g = $('#level-grid'); g.innerHTML = '';
+  LEVELS.forEach(L => {
+    const unlocked = isUnlocked(L.n), done = !!P.levelDone[L.n], cnt = solvedCount(L.n);
+    const div = document.createElement('div');
+    div.className = 'card level-card' + (unlocked ? '' : ' locked');
+    const status = !unlocked ? 'Locked: finish Level ' + (L.n - 1) + ' first.' : done ? 'Completed' : cnt + '/5 chambers solved';
+    const label = !unlocked ? 'Locked' : done ? 'Revisit' : cnt ? 'Continue' : 'Enter';
+    div.innerHTML = '<div class="tag">Level ' + L.n + ' · ' + L.diff + '</div>' +
+      '<h3>' + L.name + '</h3><p class="small muted">' + status + '</p>' +
+      '<div class="bar"><i style="width:' + (cnt * 20) + '%"></i></div>' +
+      '<div class="row" style="margin-top:12px"><button ' + (unlocked ? '' : 'disabled') +
+      ' class="' + (unlocked && !done ? 'primary' : '') + '" onclick="openLevel(' + L.n + ')">' + label + '</button></div>';
+    g.appendChild(div);
+  });
+  const vault = document.createElement('div');
+  vault.className = 'card level-card' + (P.levelDone[5] ? '' : ' locked');
+  vault.innerHTML = '<div class="tag">Final</div><h3>Sub-basement Vault</h3>' +
+    '<p class="small muted">' + (P.final ? 'Opened' : P.levelDone[5] ? 'Ready to enter' : 'Locked: finish the Sub-basement first.') + '</p>' +
+    '<div class="row" style="margin-top:12px"><button ' + (P.levelDone[5] ? '' : 'disabled') +
+    ' onclick="go(\'final\')">' + (P.final ? 'View' : 'Enter') + '</button></div>';
+  g.appendChild(vault);
+  const lg = $('#loc-grid'); lg.innerHTML = '';
+  LOCS.forEach(l => {
+    const ok = l.ok();
+    const d = document.createElement('div');
+    d.className = 'card' + (ok ? '' : ' locked');
+    d.innerHTML = '<h3 style="font-size:18px">' + (ok ? l.name : '???') + '</h3><p class="small muted">' +
+      (ok ? l.desc : 'Locked. Keep progressing to reveal this location.') + '</p>';
+    lg.appendChild(d);
+  });
+}
+
+/* ============ Level screen ============ */
+function openLevel(n) {
+  if (!isUnlocked(n)) return;
+  cur = n; P.cur = n; P.started = true; saveP();
+  renderLevel(); show('s-level');
+  if (!P.seen[n]) {
+    P.seen[n] = true; saveP();
+    const L = LEVELS[n - 1];
+    openModal('<div class="tag">Level ' + n + ' · ' + L.diff + '</div><h2>' + L.name + '</h2>' +
+      '<p class="reveal" style="font-size:16px">' + L.intro + '</p>' +
+      '<div class="row" style="margin-top:14px"><button class="primary" onclick="closeModal()">Begin</button></div>', 'info');
+  }
+}
+function renderLevel() {
+  const L = LEVELS[cur - 1];
+  $('#lvl-diff').textContent = 'Level ' + L.n + ' · ' + L.diff;
+  $('#lvl-tag').textContent = L.tag;
+  $('#lvl-name').textContent = L.name;
+  $('#lvl-desc').textContent = L.desc + ' ' + THINKS[L.n - 1];
+  const found = (P.hotspots[L.n] || []).length;
+  $('#lvl-progress').textContent = solvedCount(L.n) + '/5 chambers solved · ' + found + '/' + hotspotList(L.n).length + ' clues found';
+
+  const hs = $('#hotspots'); hs.innerHTML = '';
+  hotspotList(L.n).forEach(h => {
+    const seen = (P.hotspots[L.n] || []).includes(h.id);
+    const b = document.createElement('button');
+    b.textContent = (seen ? '✓ ' : '') + h.title;
+    if (seen) b.className = 'found';
+    b.onclick = () => investigate(L.n, h);
+    hs.appendChild(b);
+  });
+  if (allBaseFound(L.n)) {
+    const got = !!P.secrets[L.n];
+    const b = document.createElement('button');
+    b.textContent = got ? '✓ Hidden panel opened' : '🔒 Hidden panel';
+    b.className = got ? 'found' : 'secret';
+    b.onclick = () => openSecret(L.n);
+    hs.appendChild(b);
+  }
+
+  const ch = $('#chambers'); ch.innerHTML = '';
+  L.puzzles.forEach(p => {
+    const s = P.solved[p.id];
+    const d = document.createElement('div');
+    d.className = 'chamber' + (s ? ' solved' : '');
+    d.innerHTML = '<div class="cat">' + CAT_NAME[p.cat] + '</div><h3>' + p.title + '</h3>' +
+      '<div class="small muted">' + (s ? '+' + s.score + ' points' : 'Tap to examine') + '</div>';
+    d.onclick = () => openPuzzle(p.id);
+    ch.appendChild(d);
+  });
+  renderNotebook(L.n);
+}
+function renderNotebook(n) {
+  const items = [];
+  hotspotList(n).forEach(h => {
+    if ((P.hotspots[n] || []).includes(h.id)) items.push('<li><b>' + esc(h.title) + '.</b> ' + esc(h.text) + '</li>');
+  });
+  if (P.secrets[n]) items.push('<li><b>Keyword:</b> <span class="keyword">' + LEVELS[n - 1].secret.kw + '</span></li>');
+  $('#clues').innerHTML = items.length ? items.join('') : '<li class="muted">Investigate the scene to collect clues.</li>';
+  const kws = LEVELS.filter(L => P.secrets[L.n]).map(L => L.secret.kw);
+  $('#kw').textContent = 'Keywords found: ' + (kws.length ? kws.join(' · ') : 'none yet');
+}
+function investigate(n, h) {
+  P.hotspots[n] = P.hotspots[n] || [];
+  if (!P.hotspots[n].includes(h.id)) {
+    P.hotspots[n].push(h.id); saveP(); Sound.click();
+    toast('<b>New clue</b><br>' + esc(h.title));
+  }
+  renderLevel();
+}
+function openSecret(n) {
+  if (!P.secrets[n]) { P.secrets[n] = true; saveP(); Sound.reveal(); checkAch(); }
+  const S = LEVELS[n - 1].secret;
+  openModal('<div class="tag">Hidden panel</div><h2>Keyword: <span class="keyword">' + S.kw + '</span></h2>' +
+    '<p class="reveal" style="font-size:16px">' + esc(S.text) + '</p>' +
+    '<div class="row" style="margin-top:14px"><button class="primary" onclick="closeModal();renderLevel()">Continue</button></div>', 'info');
+}
+function openPause() {
+  if (!$('#s-level').classList.contains('active')) return;
+  openModal('<div class="tag">Paused</div><h2>' + LEVELS[cur - 1].name + '</h2>' +
+    '<p class="muted">Your progress is saved.</p><div class="opts">' +
+    '<button class="primary" onclick="closeModal()">Resume</button>' +
+    '<button onclick="openSettings()">Settings</button>' +
+    '<button onclick="closeModal();go(\'levels\')">Level select</button>' +
+    '<button onclick="closeModal();go(\'menu\')">Main menu</button></div>', 'pause');
+}
+
+/* ============ Puzzle modal ============ */
+function openPuzzle(pid) {
+  const p = ALL[pid];
+  if (!p) return;
+  ACTIVE = {id: pid, opened: Date.now(), token: Symbol()};
+  const solved = P.solved[pid];
+  openModal(
+    '<div class="tag">' + (p.final ? 'Sub-basement Vault' : 'Chamber · ' + CAT_NAME[p.cat]) + '</div>' +
+    '<h2>' + p.title + '</h2>' +
+    '<div class="reveal" style="font-size:16px">' + p.body + '</div>' +
+    (p.visual || '') +
+    '<div id="pz-area"></div>' +
+    '<div class="row" style="margin-top:12px"><button id="pz-hint"></button>' +
+    '<span class="small muted" id="pz-cost"></span><span style="flex:1"></span>' +
+    '<button class="ghost" onclick="closePuzzleModal()">Close</button></div>' +
+    '<div id="pz-hints"></div><div class="msg" id="pz-msg"></div>', 'puzzle');
+  $('#pz-hint').onclick = () => useHint(pid);
+  renderHintUI(pid);
+  renderPuzzleInput(p, solved);
+}
+function renderHintUI(pid) {
+  const p = ALL[pid], used = P.hintsUsed[pid] || 0, solved = !!P.solved[pid];
+  const btn = $('#pz-hint');
+  if (!btn) return;
+  btn.textContent = used >= 3 ? 'No hints left' : 'Hint (' + (3 - used) + ' left)';
+  btn.disabled = used >= 3 || solved;
+  $('#pz-cost').textContent = used ? "Hints lower this chamber's score." : "Each hint lowers this chamber's score.";
+  $('#pz-hints').innerHTML = p.hints.slice(0, used)
+    .map((h, i) => '<div class="hintbox"><b>Hint ' + (i + 1) + ':</b> ' + h + '</div>').join('');
+}
+function useHint(pid) {
+  const used = P.hintsUsed[pid] || 0;
+  if (used >= 3 || P.solved[pid]) return;
+  P.hintsUsed[pid] = used + 1; P.hintsTotal++; saveP(); Sound.click();
+  renderHintUI(pid);
+}
+function textInputHTML() {
+  return '<div class="row" style="margin-top:14px"><input id="pz-text" autocomplete="off" placeholder="Type your answer" ' +
+    'onkeydown="if(event.key===\'Enter\')answerText()"><button class="primary" onclick="answerText()">Submit</button></div>';
+}
+function renderPuzzleInput(p, solved) {
+  const area = $('#pz-area');
+  if (!area) return;
+  if (solved) {
+    area.innerHTML = '<div class="msg ok">Solved · +' + solved.score + ' points' +
+      (solved.creative ? ' · Creative solution bonus!' : '') + '</div>' +
+      '<div class="row" style="margin-top:10px"><button class="primary" onclick="finishPuzzle()">Return to the scene</button></div>';
+    return;
+  }
+  switch (p.type) {
+    case 'choice':
+      area.innerHTML = '<div class="opts">' + p.data.options.map((o, i) =>
+        '<button onclick="answerChoice(' + i + ')">' + esc(o) + '</button>').join('') + '</div>';
+      break;
+    case 'text':
+      area.innerHTML = textInputHTML();
+      setTimeout(() => { const i = $('#pz-text'); if (i) i.focus(); }, 50);
+      break;
+    case 'order': renderOrder(p); break;
+    case 'seqmem': renderSeqMem(p); break;
+    case 'textmem': renderTextMem(p); break;
+    case 'lights': renderLights(p); break;
+  }
+}
+function missPuzzle(p, msg) {
+  P.wrong[p.id] = (P.wrong[p.id] || 0) + 1; saveP(); Sound.bad();
+  const m = $('#pz-msg');
+  if (m) { m.className = 'msg bad'; m.textContent = msg; }
+  const c = $('#modal-card');
+  c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+}
+function answerChoice(i) {
+  if (!ACTIVE) return;
+  const p = ALL[ACTIVE.id];
+  if (P.solved[p.id]) return;
+  if (i === p.data.answer) solvePuzzle(p, false);
+  else missPuzzle(p, 'That is not it. Look again.');
+}
+function answerText() {
+  if (!ACTIVE) return;
+  const p = ALL[ACTIVE.id];
+  if (P.solved[p.id]) return;
+  const input = $('#pz-text');
+  const n = norm(input ? input.value : '');
+  if (!n) return;
+  if (p.data.answers.map(norm).includes(n)) return solvePuzzle(p, false);
+  if (p.creative && p.creative.map(norm).includes(n)) return solvePuzzle(p, true);
+  missPuzzle(p, 'Not quite. Check your reasoning.');
+}
+
+/* --- ordering puzzles --- */
+function renderOrder(p) {
+  ACTIVE.pos = 0; ACTIVE.picked = [];
+  $('#pz-area').innerHTML = '<p class="small muted">Tap the items in the order they happened.</p>' +
+    '<div class="opts" id="ord">' + p.data.show.map(k =>
+      '<button data-k="' + k + '" onclick="pickOrder(\'' + k + '\')">' + esc(p.data.labels[k]) + '</button>').join('') +
+    '</div><div class="small muted" id="ord-seq" style="margin-top:10px"></div>';
+}
+function pickOrder(k) {
+  if (!ACTIVE || P.solved[ACTIVE.id]) return;
+  const A = ACTIVE, p = ALL[A.id];
+  const btn = document.querySelector('#ord [data-k="' + k + '"]');
+  if (!btn || btn.disabled) return;
+  if (k === p.data.answer[A.pos]) {
+    A.picked.push(k); A.pos++; btn.disabled = true; Sound.click();
+    $('#ord-seq').textContent = 'Order so far: ' + A.picked.map(x => p.data.labels[x]).join(' → ');
+    if (A.pos === p.data.answer.length) solvePuzzle(p, false);
+  } else {
+    missPuzzle(p, 'Wrong order. The sequence resets.');
+    A.pos = 0; A.picked = [];
+    $$('#ord button').forEach(b => b.disabled = false);
+    $('#ord-seq').textContent = '';
+  }
+}
+
+/* --- color-memory puzzle --- */
+function renderSeqMem(p) {
+  const A = ACTIVE, tok = A.token, cols = p.data.colors, seq = p.data.seq;
+  $('#pz-area').innerHTML = '<p class="small muted" id="sm-status">Watch carefully...</p>' +
+    '<div class="tiles">' + Object.keys(cols).map(k =>
+      '<div class="tile" data-c="' + k + '" style="background:' + cols[k] + '"></div>').join('') + '</div><div id="sm-btns"></div>';
+  let i = 0;
+  function buildButtons() {
+    const b = $('#sm-btns');
+    if (!b) return;
+    A.pos = 0;
+    b.innerHTML = '<div class="tiles">' + Object.keys(cols).map(k =>
+      '<button style="background:' + cols[k] + ';color:#0b0f1b;font-weight:600;padding:14px 16px" onclick="pickSeq(\'' + k + '\')">' +
+      p.data.labels[k] + '</button>').join('') + '</div><div class="small muted" id="sm-got"></div>';
+    $('#sm-status').textContent = 'Now tap the colors in the same order.';
+  }
+  function flash() {
+    if (!ACTIVE || ACTIVE.token !== tok) return;
+    if (i >= seq.length) { buildButtons(); return; }
+    const el = document.querySelector('#sm-tiles, #pz-area');
+    const tile = document.querySelector('#pz-area .tile[data-c="' + seq[i] + '"]');
+    if (!tile) return;
+    tile.classList.add('lit'); Sound.click();
+    setTimeout(() => { tile.classList.remove('lit'); i++; setTimeout(flash, 220); }, p.data.ms || 700);
+  }
+  setTimeout(flash, 400);
+}
+function pickSeq(k) {
+  if (!ACTIVE || P.solved[ACTIVE.id]) return;
+  const A = ACTIVE, p = ALL[A.id];
+  if (k === p.data.seq[A.pos]) {
+    A.pos++; Sound.click();
+    $('#sm-got').textContent = 'Entered ' + A.pos + ' of ' + p.data.seq.length;
+    if (A.pos === p.data.seq.length) solvePuzzle(p, false);
+  } else {
+    missPuzzle(p, 'Wrong color. The sequence resets.');
+    A.pos = 0; $('#sm-got').textContent = '';
+  }
+}
+
+/* --- memorize-then-type puzzle --- */
+function renderTextMem(p) {
+  const tok = ACTIVE.token;
+  $('#pz-area').innerHTML = '<div class="seq">' + esc(p.data.display) + '</div>' +
+    '<p class="small muted">Memorize it. It disappears in a few seconds.</p>';
+  setTimeout(() => {
+    if (!ACTIVE || ACTIVE.token !== tok) return;
+    $('#pz-area').innerHTML = '<p class="small muted">The code is gone. Enter it from memory.</p>' + textInputHTML();
+    setTimeout(() => { const i = $('#pz-text'); if (i) i.focus(); }, 50);
+  }, p.data.ms || 4000);
+}
+
+/* --- lights-out puzzle --- */
+function renderLights(p) {
+  ACTIVE.lamps = p.data.start.slice();
+  drawLights();
+}
+function drawLights() {
+  const A = ACTIVE;
+  $('#pz-area').innerHTML = '<p class="small muted">Tap a lamp to toggle it and the lamps directly beside it.</p>' +
+    '<div class="lamps" style="grid-template-columns:repeat(' + A.lamps.length + ',1fr)">' +
+    A.lamps.map((v, i) => '<button class="lamp ' + (v ? 'on' : 'dim') + '" onclick="tapLamp(' + i + ')">' + (v ? 'ON' : 'OFF') + '</button>').join('') +
+    '</div>';
+}
+function tapLamp(i) {
+  if (!ACTIVE || P.solved[ACTIVE.id]) return;
+  const p = ALL[ACTIVE.id], L = ACTIVE.lamps;
+  [i - 1, i, i + 1].forEach(j => { if (j >= 0 && j < L.length) L[j] ^= 1; });
+  Sound.click();
+  if (L.every((v, k) => v === p.data.target[k])) solvePuzzle(p, false);
+  else drawLights();
+}
+
+/* ============ Solving & progression ============ */
+function solvePuzzle(p, creative) {
+  const A = ACTIVE;
+  if (!A || A.id !== p.id) return;
+  if (p.final) {
+    P.final = true; P.ending = computeEnding(); M.endings[P.ending] = true;
+    saveP(); saveM(); Sound.reveal(); checkAch();
+    openModal('<div class="tag">Revelation</div><h2>PRIME</h2><div class="reveal">' + esc(FINAL_REVEAL) + '</div>' +
+      '<div class="row" style="margin-top:14px"><button class="primary" onclick="closeModal();showEnding()">See your ending</button></div>', 'info');
+    return;
+  }
+  const secs = (Date.now() - A.opened) / 1000;
+  const hints = P.hintsUsed[p.id] || 0, wrong = P.wrong[p.id] || 0;
+  const score = puzzleScore(p, hints, wrong, secs, creative);
+  P.solved[p.id] = {score, hints, wrong, creative: !!creative, cat: p.cat, level: p.level, quick: secs < 20};
+  saveP(); Sound.ok();
+  renderPuzzleInput(p, P.solved[p.id]);
+  renderHintUI(p.id);
+  if (creative) toast('<b>Creative solution</b><br>A bonus for thinking sideways.');
+  checkAch();
+}
+function closePuzzleModal() {
+  if (ACTIVE && P.solved[ACTIVE.id]) return finishPuzzle();
+  closeModal();
+}
+function finishPuzzle() {
+  closeModal();
+  if (!P.levelDone[cur] && solvedCount(cur) >= 5) completeLevel(cur);
+  else renderLevel();
+}
+function completeLevel(n) {
+  P.levelDone[n] = true; saveP(); checkAch();
+  if (DECISIONS[n] && !P.decisions[n]) return showDecision(n);
+  showLevelComplete(n);
+}
+function showLevelComplete(n) {
+  const L = LEVELS[n - 1];
+  openModal('<div class="tag">Level ' + n + ' complete</div><h2>' + L.name + '</h2>' +
+    '<p class="reveal" style="font-size:16px">' + L.outro + '</p>' +
+    '<p class="small muted">' + THINKS[n - 1] + '</p>' +
+    '<div class="row" style="margin-top:14px"><button class="primary" onclick="closeModal();go(\'levels\')">Continue</button></div>', 'info');
+}
+function showDecision(n) {
+  const D = DECISIONS[n];
+  openModal('<div class="tag">A decision</div><h2>' + D.title + '</h2>' +
+    '<p class="reveal" style="font-size:16px">' + esc(D.text) + '</p><div class="opts">' +
+    D.choices.map((c, i) => '<button onclick="chooseDecision(' + n + ',' + i + ')">' + esc(c.label) + '</button>').join('') +
+    '</div>', 'decision');
+}
+function chooseDecision(n, i) {
+  const c = DECISIONS[n].choices[i];
+  P.decisions[n] = c.flag; P.flags[c.flag] = true; saveP(); Sound.click();
+  closeModal();
+  toast('<b>Decision recorded</b><br>' + esc(c.result));
+  showLevelComplete(n);
+}
+function computeEnding() {
+  if (P.hintsTotal === 0) return 'zero';
+  if (P.flags.expose) return 'witness';
+  if (P.flags.obey) return 'controlled';
+  if (P.flags.mercy) return 'survivor';
+  return 'architect';
+}
+function renderFinal() {
+  const c = $('#final-card');
+  if (P.final) {
+    c.innerHTML = '<div class="tag">Vault opened</div><h2>You have already entered the vault.</h2>' +
+      '<div class="row" style="justify-content:center;margin-top:16px"><button class="primary" onclick="showEnding()">View your ending</button></div>';
+    return;
+  }
+  if (!P.levelDone[5]) {
+    c.innerHTML = '<div class="tag">Locked</div><h2>Sealed</h2><p class="muted">Complete the Sub-basement to reach the vault.</p>';
+    return;
+  }
+  const kws = LEVELS.filter(L => P.secrets[L.n]).map(L => L.secret.kw);
+  c.innerHTML = '<div class="tag">Final chamber</div><h2>The Vault</h2>' +
+    '<p class="reveal" style="font-size:16px">A single steel door, a single keypad. Five hidden panels gave you five keywords. Their first letters, in level order, spell the word the door is waiting for.</p>' +
+    '<div class="row" style="justify-content:center;margin-top:16px"><button class="primary" onclick="openPuzzle(\'FINAL\')">Enter the word</button></div>' +
+    '<p class="small muted" style="margin-top:14px">Keywords found: ' + (kws.length ? kws.join(' · ') : 'none') + '</p>';
+}
+function showEnding() {
+  const e = ENDINGS[P.ending] || ENDINGS.architect;
+  const pct = Math.min(100, Math.round(totalScore() / MAX_REFERENCE_SCORE * 100));
+  const st = catStats();
+  const order = CATS.slice().sort((a, b) => st[b].pct - st[a].pct);
+  const band = pct < 25 ? 'Warming Up' : pct < 45 ? 'Steady Explorer' : pct < 65 ? 'Sharp Analyst' : pct < 85 ? 'Exceptional Solver' : 'Outstanding Solver';
+  const profile = '<div class="card" style="margin:14px 0"><div class="tag">Mind Profile</div><h3>' + band + '</h3>' +
+    '<p class="small muted">Score ' + pct + '% of the maximum · Strongest: ' + CAT_NAME[order[0]] + ' · Growth area: ' + CAT_NAME[order[4]] + '</p>' +
+    '<p class="small muted">This is a rating for this game only, based on your results here. It is not an IQ score and does not measure intelligence.</p></div>';
+  $('#ending-card').innerHTML = profile + '<div class="tag">Ending · ' + e.code + '</div>' +
+    '<h1 style="font-size:clamp(28px,6vw,46px)">' + e.title + '</h1>' +
+    '<p class="reveal" style="font-size:17px">' + esc(e.text) + '</p><hr style="border-color:var(--line)">' +
+    '<div class="small muted">Score ' + totalScore() + ' · Chambers solved ' + Object.keys(P.solved).length + '/25 · Hints used ' +
+    P.hintsTotal + ' · Wrong answers ' + totalWrong() + '</div>' +
+    '<div class="row" style="margin-top:18px"><button class="primary" onclick="newGame()">Play again</button>' +
+    '<button onclick="go(\'menu\')">Main menu</button><button onclick="go(\'ach\')">Achievements</button></div>';
+  show('s-ending');
+}
+
+/* ============ Achievements ============ */
+function checkAch() {
+  const s = Object.values(P.solved);
+  const cond = {
+    first: s.length >= 1,
+    observer: !!P.levelDone[1], detective: !!P.levelDone[2], quartermaster: !!P.levelDone[3],
+    lateral: !!P.levelDone[4], beyond: !!P.levelDone[5],
+    sharp: s.filter(x => x.hints === 0 && x.wrong === 0).length >= 5,
+    quick: s.some(x => x.quick),
+    creative: s.some(x => x.creative),
+    panels: LEVELS.every(L => P.secrets[L.n]),
+    vault: !!P.final,
+    endings: Object.keys(M.endings).length >= 2,
+    secret: !!P.final && P.hintsTotal === 0
+  };
+  ACH.forEach(a => {
+    if (cond[a.id] && !M.ach[a.id]) {
+      M.ach[a.id] = Date.now(); saveM();
+      toast('<b>Achievement unlocked</b><br>' + a.name);
+    }
+  });
+}
+function renderAch() {
+  const g = $('#ach-grid'); g.innerHTML = '';
+  ACH.forEach(a => {
+    const got = !!M.ach[a.id];
+    const d = document.createElement('div');
+    d.className = 'card';
+    d.style.opacity = got ? '1' : '.55';
+    const name = (a.secret && !got) ? '???' : a.name;
+    const desc = (a.secret && !got) ? 'Hidden achievement.' : a.desc;
+    d.innerHTML = '<div class="tag" style="color:' + (got ? 'var(--accent)' : 'var(--muted)') + '">' +
+      (got ? 'Unlocked' : 'Locked') + '</div><h3 style="font-size:18px">' + name + '</h3><p class="small muted">' + desc + '</p>';
+    g.appendChild(d);
+  });
+}
+
+/* ============ Intelligence profile ============ */
+function catStats() {
+  const out = {};
+  CATS.forEach(c => {
+    const all = Object.values(ALL).filter(p => !p.final && p.cat === c);
+    let sum = 0, solved = 0;
+    all.forEach(p => {
+      const s = P.solved[p.id];
+      if (s) {
+        solved++;
+        const hf = [1, 0.8, 0.6, 0.4][Math.min(3, s.hints)];
+        const wf = s.wrong === 0 ? 1 : s.wrong <= 2 ? 0.85 : 0.7;
+        sum += hf * wf;
+      }
+    });
+    out[c] = {pct: all.length ? Math.round(sum / all.length * 100) : 0, solved: solved, total: all.length};
+  });
+  return out;
+}
+function renderProfile() {
+  const st = catStats();
+  const avg = Math.round(CATS.reduce((a, c) => a + st[c].pct, 0) / CATS.length);
+  const rank = avg < 25 ? 'Curious Subject' : avg < 45 ? 'Capable Subject' : avg < 65 ? 'Sharp Subject' : avg < 85 ? 'Exceptional Subject' : 'Top 0.01%';
+  const best = CATS.slice().sort((a, b) => st[b].pct - st[a].pct)[0];
+  $('#profile-card').innerHTML = '<div class="tag">Your intelligence profile</div><h2>' + rank + '</h2>' +
+    '<p class="muted">Overall ' + avg + '/100 · Strongest: ' + CAT_NAME[best] + ' · Score ' + totalScore() +
+    ' · Hints used ' + P.hintsTotal + '</p>' +
+    CATS.map(c => '<div class="stat"><div class="lbl"><span>' + CAT_NAME[c] + '</span><span>' + st[c].pct +
+      '% · ' + st[c].solved + '/' + st[c].total + ' solved</span></div><div class="bar"><i style="width:' + st[c].pct + '%"></i></div></div>').join('') +
+    '<p class="small muted" style="margin-top:14px">Scores weigh correct solutions against the hints you needed and the mistakes you made.</p>';
+}
+
+/* ============ Settings ============ */
+function applySettings() {
+  document.body.classList.toggle('reduce', M.settings.reduce);
+  document.documentElement.style.fontSize = M.settings.large ? '18px' : '16px';
+  if (M.settings.music) Sound.startDrone(); else Sound.stopDrone();
+}
+function openSettings() {
+  const s = M.settings;
+  openModal('<div class="tag">Settings</div><h2>Preferences</h2><div class="opts">' +
+    '<button onclick="toggleSetting(\'music\')">Ambient music: <b>' + (s.music ? 'On' : 'Off') + '</b></button>' +
+    '<button onclick="toggleSetting(\'sfx\')">Sound effects: <b>' + (s.sfx ? 'On' : 'Off') + '</b></button>' +
+    '<button onclick="toggleSetting(\'reduce\')">Reduced motion: <b>' + (s.reduce ? 'On' : 'Off') + '</b></button>' +
+    '<button onclick="toggleSetting(\'large\')">Large text: <b>' + (s.large ? 'On' : 'Off') + '</b></button>' +
+    '<button onclick="eraseProgress()">Erase progress (keeps achievements)</button></div>' +
+    '<div class="row" style="margin-top:14px"><span style="flex:1"></span><button class="primary" onclick="closeModal()">Done</button></div>', 'settings');
+}
+function toggleSetting(k) {
+  M.settings[k] = !M.settings[k]; saveM(); applySettings(); openSettings();
+}
+function eraseProgress() {
+  if (!confirm('Erase all game progress? Achievements are kept.')) return;
+  P = freshProgress(); saveP(); closeModal(); go('menu');
+}
+
+/* ============ Input & startup ============ */
+document.addEventListener('pointerdown', () => Sound.init());
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#modal').classList.contains('hidden')) {
+    if (MK === 'pause' || MK === 'settings') closeModal();
+    else if (MK === 'puzzle') closePuzzleModal();
+  } else if ($('#s-level').classList.contains('active')) {
+    openPause();
+  }
+});
+$('#modal').addEventListener('click', e => {
+  if (e.target.id !== 'modal') return;
+  if (MK === 'pause' || MK === 'settings') closeModal();
+  else if (MK === 'puzzle') closePuzzleModal();
+});
+
+applySettings();
+renderMenu();
+show('s-menu');
+if (!M.disclaimed) {
+  openModal('<div class="tag">Before you begin</div><h2>A note about this game</h2>' +
+    '<p class="reveal" style="font-size:16px">THE 0.01% is a fictional puzzle game made for entertainment.<br><br>' +
+    'The results it shows, including your Mind Profile, describe how you did in this game only. They are not an IQ test and do not measure your intelligence. Playing well here does not change how smart you are.</p>' +
+    '<div class="row" style="margin-top:14px"><button class="primary" onclick="acceptDisclaimer()">I understand</button>' +
+    '<button onclick="acceptDisclaimer();go(\'help\')">Show me how to play</button></div>', 'info');
+}
+function acceptDisclaimer() {
+  M.disclaimed = true; saveM(); closeModal();
+}
+</script>
+</body>
+</html>
+
+</body>
+</html>
